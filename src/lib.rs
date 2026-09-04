@@ -5,7 +5,7 @@ use std::mem::transmute;
 use std::os::fd::{AsRawFd, FromRawFd};
 use std::os::raw::{c_char, c_int};
 
-use orbclient::event::*;
+use orbclient::{event::*, WindowFlag};
 use orbclient::{
     get_display_size, EventIter, MediaKind, Renderer, Surface, Window, WindowDragKind, WindowFlags,
 };
@@ -367,6 +367,13 @@ pub unsafe extern "C" fn orb_window_set_pos(window: &mut Window, x: i32, y: i32)
 #[no_mangle]
 pub unsafe extern "C" fn orb_window_set_size(window: &mut Window, w: u32, h: u32) {
     window.set_size(w, h);
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn orb_window_set_flag(window: &mut Window, flag: u32, value: bool) {
+    if let Some(flag) = WindowFlag::try_from_u64(flag as u64) {
+        window.set_flag(flag, value);
+    };
 }
 
 #[no_mangle]
